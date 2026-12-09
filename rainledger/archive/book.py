@@ -19,7 +19,24 @@ class StationBook:
         return self._total
 
     def conflicts(self, start, end):
-        return (start, end) in self._windows
+        # The same shift window is the exact-key case.
+        if (start, end) in self._windows:
+            return True
+        # Booked windows of one station are pairwise disjoint (touching is
+        # allowed), so an overlapping window can only be the neighbour around
+        # the sorted insertion point.  Half-open intervals: equality at an
+        # endpoint (a.end == start or a.start == end) is not a conflict.
+        order = self._time_order
+        index = bisect_left(order, (start, end))
+        if index > 0:
+            previous_start, previous_end = order[index - 1]
+            if previous_end > start:
+                return True
+        if index < len(order):
+            next_start, _next_end = order[index]
+            if next_start < end:
+                return True
+        return False
 
     def record(self, row):
         window = row.window_key()

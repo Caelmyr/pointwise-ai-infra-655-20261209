@@ -59,6 +59,14 @@ class StationReports:
     def candidates(self, start, end):
         return tuple(packet for packet in self.by_start.get(start, ()) if packet.end <= end)
 
+    def edges_from(self, position):
+        """All retained packets whose inclusive minute starts at ``position``.
+
+        The returned order follows insertion; callers that need a stable
+        citation sort the result themselves.
+        """
+        return tuple(self.by_start.get(position, ()))
+
 
 class ObservationStore:
     def __init__(self):
@@ -82,6 +90,10 @@ class ObservationStore:
     def starting(self, station, start, end):
         reports = self._stations.get(station)
         return () if reports is None else reports.candidates(start, end)
+
+    def packets_at_start(self, station, position):
+        reports = self._stations.get(station)
+        return () if reports is None else reports.edges_from(position)
 
     def packet(self, station, identifier):
         reports = self._stations.get(station)
