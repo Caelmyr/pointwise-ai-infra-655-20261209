@@ -1,0 +1,9 @@
+{"op": "packet", "id": "a", "station": "ridge-07", "start": 0, "end": 6, "tips": 3}
+{"op": "packet", "id": "b", "station": "ridge-07", "start": 6, "end": 10, "tips": 4}
+{"op": "packet", "id": "c", "station": "ridge-07", "start": 10, "end": 16, "tips": 5}
+{"op": "packet", "id": "d", "station": "ridge-07", "start": 0, "end": 8, "tips": 5}
+{"op": "quote", "station": "ridge-07", "shift": "north", "start": 0, "end": 10}
+{"op": "quote", "station": "ridge-07", "shift": "south", "start": 6, "end": 16}
+{"op": "packet", "id": "late-north", "station": "ridge-07", "start": 0, "end": 10, "tips": 8}
+{"op": "settle", "shifts": ["north", "south"]}
+{"op": "read", "station": "ridge-07"}

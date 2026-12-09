@@ -1,0 +1,5 @@
+{"op":"packet","id":"ridge-90","station":"东站","start":0,"end":10,"tips":6}
+{"op":"status","station":"东站"}
+{"op":"quote","shift":"morning","station":"东站","start":0,"end":10}
+{"op":"settle","shifts":["morning"]}
+{"op":"read","station":"东站"}

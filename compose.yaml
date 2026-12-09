@@ -1,0 +1,7 @@
+services:
+  gauge:
+    build:
+      context: .
+      network: none
+    network_mode: none
+    stdin_open: true
